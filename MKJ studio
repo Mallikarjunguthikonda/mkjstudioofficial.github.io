@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>MKJ Studio — Bringing Your Vision to Life</title>
+  <meta name="description" content="MKJ Studio — Video Editing, Graphic Design, Photo Editing. Creative, cinematic, fast." />
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Basic styling: dark cinematic -->
+  <style>
+    :root{
+      --bg:#0b0b0d;
+      --card:#0f1113;
+      --muted:#9aa0a6;
+      --accent:#ff4f79; /* energetic accent */
+      --glass: rgba(255,255,255,0.03);
+      --radius:14px;
+      --max-width:1200px;
+      --container-padding:24px;
+    }
+    *{box-sizing:border-box}
+    html { scroll-behavior: smooth; }
+    body{
+      margin:0;
+      font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: linear-gradient(180deg,#050506 0%, #0b0b0d 100%);
+      color:#e6e9eb;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+      font-size:16px;
+    }
+
+    /* Container */
+    .wrap{
+      max-width:var(--max-width);
+      margin:0 auto;
+      padding:0 var(--container-padding);
+    }
+
+    /* Sticky nav */
+    header{
+      position:fixed;
+      top:0;
+      left:0;
+      right:0;
+      z-index:999;
+      backdrop-filter: blur(6px);
+      background: linear-gradient(180deg, rgba(6,6,7,0.65), rgba(6,6,7,0.35));
+      border-bottom:1px solid rgba(255,255,255,0.03);
+    }
+    nav{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      padding:14px var(--container-padding);
+      max-width:var(--max-width);
+      margin:0 auto;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      font-weight:700;
+      letter-spacing:0.6px;
+    }
+    .brand .logo{
+      width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#8b4bff);box-shadow:0 6px 18px rgba(0,0,0,0.6);
+      display:flex;align-items:center;justify-content:center;font-weight:800;color:#08141b;
+    }
+    .nav-links{
+      display:flex;
+      gap:18px;
+      align-items:center;
+    }
+    .nav-links a{
+      color:var(--muted);
+      text-decoration:none;
+      font-weight:600;
+      padding:8px 10px;border-radius:8px;
+      transition:all .18s ease;
+    }
+    .nav-links a:hover{ color:#fff; background:var(--glass); transform:translateY(-2px) }
+    .cta{
+      background: linear-gradient(90deg,var(--accent), #8b4bff);
+      color:#071018;
+      padding:10px 14px;
+      border-radius:10px;
+      text-decoration:none;
+      font-weight:700;
+      box-shadow: 0 8px 30px rgba(143,63,106,0.18);
+    }
+
+    /* Hero */
+    .hero{
+      min-height:84vh;
+      display:flex;
+      align-items:center;
+      position:relative;
+      margin-top:72px; /* space for sticky nav */
+      overflow:hidden;
+    }
+    .hero .media{
+      position:absolute; inset:0;
+      z-index:0;
+      display:block;
+      overflow:hidden;
+    }
+    .hero video, .hero img{
+      width:100%; height:100%; object-fit:cover; display:block; filter:brightness(.45) contrast(1.05);
+      transform: scale(1.02);
+    }
+    .hero .overlay{
+      position:absolute; inset:0; z-index:1; background: linear-gradient(180deg, rgba(0,0,0,0.35), rgba(0,0,0,0.6));
+    }
+    .hero .content{
+      position:relative; z-index:2; max-width:1120px; margin:0 auto; padding: 48px var(--container-padding);
+      display:flex; gap:36px; align-items:center; justify-content:space-between;
+    }
+    .hero-left{
+      max-width:640px;
+    }
+    .eyebrow{ color:var(--accent); font-weight:700; letter-spacing:.18em; text-transform:uppercase; font-size:12px; margin-bottom:12px; opacity:0.95 }
+    h1{
+      font-size: clamp(28px, 5vw, 48px);
+      margin:0 0 16px 0;
+      line-height:1.05;
+      font-weight:800;
+      letter-spacing:-0.02em;
+      color: #fff;
+      text-shadow: 0 8px 30px rgba(0,0,0,0.6);
+    }
+    p.lead{ color:var(--muted); font-size:16px; margin:0 0 20px 0; max-width:520px }
+    .hero-actions{ display:flex; gap:12px; align-items:center; flex-wrap:wrap }
+    .btn{
+      padding:12px 18px; border-radius:10px; text-decoration:none; font-weight:700;
+      background:transparent; border:1px solid rgba(255,255,255,0.06); color:#fff;
+    }
+    .btn.secondary{ color:var(--muted); border-style:dashed }
+    .play-preview{ display:inline-flex; gap:8px; align-items:center; padding:10px 12px; border-radius:10px; background:rgba(255,255,255,0.03) }
+
+    /* Sections */
+    section{ padding:70px 0; }
+    .section-title{ display:flex; align-items:center; gap:12px; margin-bottom:28px }
+    .section-title h2{ margin:0; font-size:22px; letter-spacing:-0.01em }
+    .section-title p{ margin:0; color:var(--muted); font-size:14px }
+
+    /* About */
+    .about{ display:grid; grid-template-columns: 1fr 360px; gap:28px; align-items:center;}
+    .about .card{
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:var(--radius);
+      padding:22px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+      border:1px solid rgba(255,255,255,0.03);
+    }
+    .about p{ color:var(--muted) }
+
+    /* Services */
+    .services-grid{ display:grid; grid-template-columns: repeat(3,1fr); gap:18px; }
+    .service{ background:var(--card); padding:20px; border-radius:14px; border:1px solid rgba(255,255,255,0.03); }
+    .service h3{ margin:0 0 8px 0 }
+    .service p{ color:var(--muted); margin:0 0 12px 0 }
+    .service .tags{ display:flex; gap:8px; flex-wrap:wrap }
+    .tag{ font-size:13px; color:var(--muted); border-radius:8px; padding:6px 8px; background:rgba(255,255,255,0.02); }
+
+    /* Portfolio */
+    .portfolio-grid{ display:grid; grid-template-columns: repeat(4,1fr); gap:12px; }
+    .port-item{ position:relative; overflow:hidden; border-radius:12px; min-height:120px; background:#0a0a0b; cursor:pointer; border:1px solid rgba(255,255,255,0.03) }
+    .port-item img, .port-item video{ width:100%; height:100%; object-fit:cover; display:block; transition: transform .45s ease; }
+    .port-item:hover img{ transform: scale(1.06) }
+    .port-meta{ position:absolute; left:12px; bottom:12px; z-index:4; color:#fff; font-weight:700; text-shadow:0 6px 18px rgba(0,0,0,0.6) }
+
+    /* Stats */
+    .stats{ display:flex; gap:18px; align-items:center; justify-content:space-between; }
+    .stat{ background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); padding:18px;border-radius:10px; text-align:center; flex:1; border:1px solid rgba(255,255,255,0.03) }
+    .stat .num{ font-size:22px; font-weight:800; color:#fff; margin-bottom:6px }
+    .stat p{ color:var(--muted); margin:0; font-size:13px }
+
+    /* Contact */
+    .contact-grid{ display:grid; grid-template-columns: 1fr 360px; gap:18px; align-items:start; }
+    form.card{ padding:20px; border-radius:14px; background:var(--card); border:1px solid rgba(255,255,255,0.03) }
+    label{ display:block; font-size:13px; margin-bottom:6px; color:var(--muted) }
+    input, textarea, select{
+      width:100%; padding:12px; border-radius:10px; border:1px solid rgba(255,255,255,0.06); background:rgba(255,255,255,0.02); color:#fff;
+      resize: vertical; font-size:14px;
+    }
+    .form-row{ margin-bottom:12px }
+    .socials{ display:flex; gap:8px; flex-direction:row; flex-wrap:wrap }
+
+    /* Footer */
+    footer{ padding:28px 0; border-top:1px solid rgba(255,255,255,0.03); margin-top:28px }
+    .footer-inner{ display:flex; justify-content:space-between; align-items:center; gap:12px; color:var(--muted); font-size:14px; flex-wrap:wrap }
+
+    /* Modal (lightbox) */
+    .modal{
+      position:fixed; inset:0; display:none; align-items:center; justify-content:center; background:rgba(0,0,0,0.75); z-index:9999;
+    }
+    .modal.open{ display:flex; }
+    .modal .box{ width:90%; max-width:1100px; border-radius:14px; overflow:hidden; background:#000; box-shadow:0 30px 80px rgba(0,0,0,0.8) }
+    .modal .box video, .modal .box img{ width:100%; height:auto; display:block }
+
+    /* Responsive */
+    @media (max-width:1000px){
+      .portfolio-grid{ grid-template-columns: repeat(3,1fr); }
+      .about, .contact-grid{ grid-template-columns: 1fr; }
+      .hero .content{ flex-direction:column; gap:18px; padding:36px var(--container-padding); text-align:center }
+    }
+    @media (max-width:700px){
+      .portfolio-grid{ grid-template-columns: repeat(2,1fr); }
+      nav .nav-links{ display:none; } /* simple mobile nav: use CTA and burger if needed */
+      .hero{ min-height:68vh }
+      .brand .logo{ width:36px;height:36px }
+    }
+
+    /* Small helper */
+    .muted{ color:var(--muted) }
+  </style>
+</head>
+<body>
+
+  <!-- Header / Nav -->
+  <header>
+    <nav class="wrap" aria-label="Main navigation">
+      <div class="brand" aria-hidden="false">
+        <div class="logo">MK</div>
+        <div>
+          <div style="font-size:14px">MKJ Studio</div>
+          <div style="font-size:11px;color:var(--muted);margin-top:2px">Creative Agency</div>
+        </div>
+      </div>
+
+      <div class="nav-links" role="navigation" aria-label="Primary">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#contact">Contact</a>
+        <a class="cta" href="#contact">Get a Quote</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <main>
+    <section id="home" class="hero" aria-label="Hero">
+      <div class="media" aria-hidden="true">
+        <!-- placeholder video: replace src with your showreel.mp4 -->
+        <video autoplay muted loop playsinline poster="https://via.placeholder.com/1600x900.png?text=MKJ+Studio+Showreel">
+          <source src="" type="video/mp4" />
+        </video>
+        <div class="overlay"></div>
+      </div>
+
+      <div class="content">
+        <div class="hero-left">
+          <div class="eyebrow">MKJ Studio</div>
+          <h1>Bringing Your Vision to Life</h1>
+          <p class="lead">Cinematic video editing • striking graphic design • flawless photo retouching. We transform ideas into high-impact visual stories — fast and professional.</p>
+
+          <div class="hero-actions">
+            <a class="cta" href="#contact">Get a Quote</a>
+            <a class="btn" href="#portfolio">View Portfolio</a>
+            <a class="btn secondary" href="#services">Our Services</a>
+          </div>
+        </div>
+
+        <div style="min-width:260px; max-width:360px; margin-left:auto;">
+          <div style="background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); padding:18px; border-radius:12px; border:1px solid rgba(255,255,255,0.03)">
+            <div style="font-weight:700; margin-bottom:6px">Showreel Preview</div>
+            <div style="border-radius:10px; overflow:hidden; border:1px solid rgba(255,255,255,0.03);">
+              <img src="https://via.placeholder.com/480x270.png?text=SHOWREEL" alt="Showreel preview" style="display:block; width:100%" />
+            </div>
+            <div style="margin-top:10px; color:var(--muted)">Short cinematic cuts, polished color grading, modern transitions — demo available on request.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="wrap" aria-labelledby="about-title">
+      <div class="section-title">
+        <h2 id="about-title">About MKJ Studio</h2>
+        <p class="muted">Creative speed. Technical excellence. Impactful visuals.</p>
+      </div>
+
+      <div class="about">
+        <div class="card">
+          <h3 style="margin-top:0">We craft visuals that move people</h3>
+          <p>MKJ Studio specializes in high-energy, cinematic video editing, brand-forward graphic design, and meticulous photo editing. Our workflows are optimized for quick turnarounds without sacrificing creative detail. We collaborate closely with brands, creators, and agencies to deliver work that performs — on social, streaming, and web.</p>
+
+          <ul style="color:var(--muted); margin-top:12px; padding-left:18px">
+            <li><strong>Fast delivery:</strong> Dedicated editing pipelines for short deadlines.</li>
+            <li><strong>Quality-first:</strong> Color, sound design, and visual polish.</li>
+            <li><strong>Flexible:</strong> From 15s social reels to long-form cinematic edits.</li>
+          </ul>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:12px;">
+          <div style="background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); padding:18px; border-radius:12px; border:1px solid rgba(255,255,255,0.03)">
+            <h4 style="margin:0 0 8px 0">Fast Turnaround</h4>
+            <p class="muted" style="margin:0">We streamline revisions and deliverables so you can publish quickly.</p>
+          </div>
+          <div style="background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); padding:18px; border-radius:12px; border:1px solid rgba(255,255,255,0.03)">
+            <h4 style="margin:0 0 8px 0">Collaborative Process</h4>
+            <p class="muted" style="margin:0">Client-first feedback loops with clear checkpoints.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services" class="wrap" aria-labelledby="services-title">
+      <div class="section-title">
+        <h2 id="services-title">Services</h2>
+        <p class="muted">Three core services we deliver at studio-grade level.</p>
+      </div>
+
+      <div class="services-grid" role="list">
+        <div class="service" role="listitem">
+          <h3>Video Editing</h3>
+          <p>Reels, YouTube, cinematic edits, color grading, sound design, motion graphics.</p>
+          <div class="tags">
+            <span class="tag">Reels</span><span class="tag">Cinematic</span><span class="tag">Color Grading</span><span class="tag">Sound Design</span>
+          </div>
+        </div>
+
+        <div class="service" role="listitem">
+          <h3>Graphic Design</h3>
+          <p>Thumbnails, posters, social assets, branding, UI assets and motion thumbnails.</p>
+          <div class="tags">
+            <span class="tag">Branding</span><span class="tag">Poster</span><span class="tag">Thumbnails</span><span class="tag">UI</span>
+          </div>
+        </div>
+
+        <div class="service" role="listitem">
+          <h3>Photo Editing</h3>
+          <p>Retouching, manipulation, color correction, composites for promo and product.</p>
+          <div class="tags">
+            <span class="tag">Retouching</span><span class="tag">Compositing</span><span class="tag">Correction</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PORTFOLIO -->
+    <section id="portfolio" class="wrap" aria-labelledby="portfolio-title">
+      <div class="section-title">
+        <h2 id="portfolio-title">Portfolio</h2>
+        <p class="muted">A selection of recent work — click to preview.</p>
+      </div>
+
+      <div class="portfolio-grid" aria-live="polite">
+        <!-- placeholder items -->
+        <div class="port-item" data-type="image" data-src="https://via.placeholder.com/800x500.png?text=Project+1" tabindex="0">
+          <img src="https://via.placeholder.com/800x500.png?text=Project+1" alt="Project 1 thumbnail" />
+          <div class="port-meta">Project 1 — Music Promo</div>
+        </div>
+
+        <div class="port-item" data-type="video" data-src="" tabindex="0">
+          <img src="https://via.placeholder.com/800x500.png?text=Video+Thumb+2" alt="Project 2 thumbnail" />
+          <div class="port-meta">Project 2 — Short Film</div>
+        </div>
+
+        <div class="port-item" data-type="image" data-src="https://via.placeholder.com/800x500.png?text=Project+3" tabindex="0">
+          <img src="https://via.placeholder.com/800x500.png?text=Project+3" alt="Project 3 thumbnail" />
+          <div class="port-meta">Project 3 — Branding</div>
+        </div>
+
+        <div class="port-item" data-type="image" data-src="https://via.placeholder.com/800x500.png?text=Project+4" tabindex="0">
+          <img src="https://via.placeholder.com/800x500.png?text=Project+4" alt="Project 4 thumbnail" />
+          <div class="port-meta">Project 4 — Product</div>
+        </div>
+
+        <!-- duplicate some to show grid -->
+        <div class="port-item" data-type="image" data-src="https://via.placeholder.com/800x500.png?text=Project+5" tabindex="0"><img src="https://via.placeholder.com/800x500.png?text=Project+5" alt="Project 5" /><div class="port-meta">Project 5</div></div>
+
+        <div class="port-item" data-type="image" data-src="https://via.placeholder.com/800x500.png?text=Project+6" tabindex="0"><img src="https://via.placeholder.com/800x500.png?text=Project+6" alt="Project 6" /><div class="port-meta">Project 6</div></div>
+
+        <div class="port-item" data-type="image" data-src="https://via.placeholder.com/800x500.png?text=Project+7" tabindex="0"><img src="https://via.placeholder.com/800x500.png?text=Project+7" alt="Project 7" /><div class="port-meta">Project 7</div></div>
+
+        <div class="port-item" data-type="image" data-src="https://via.placeholder.com/800x500.png?text=Project+8" tabindex="0"><img src="https://via.placeholder.com/800x500.png?text=Project+8" alt="Project 8" /><div class="port-meta">Project 8</div></div>
+      </div>
+    </section>
+
+    <!-- WHY CHOOSE US / STATS -->
+    <section class="wrap" aria-labelledby="stats-title">
+      <div class="section-title">
+        <h2 id="stats-title">Why Choose Us</h2>
+        <p class="muted">Experience, volume, and speed that scales with your needs.</p>
+      </div>
+
+      <div class="stats">
+        <div class="stat">
+          <div class="num" data-count="8">0</div>
+          <p>Years Experience</p>
+        </div>
+        <div class="stat">
+          <div class="num" data-count="220">0</div>
+          <p>Projects Completed</p>
+        </div>
+        <div class="stat">
+          <div class="num" data-count="95">0</div>
+          <p>Satisfied Clients</p>
+        </div>
+        <div class="stat">
+          <div class="num" data-count="48">0</div>
+          <p>Reels & Campaigns</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="wrap" aria-labelledby="contact-title">
+      <div class="section-title">
+        <h2 id="contact-title">Contact</h2>
+        <p class="muted">Share a brief — we'll reply with a quote and timeline.</p>
+      </div>
+
+      <div class="contact-grid">
+        <!-- form: replace YOUR_FORMSPREE_ID with actual Formspree endpoint -->
+        <form class="card" id="contactForm" action="https://formspree.io/f/YOUR_FORMSPREE_ID" method="POST" aria-label="Contact form">
+          <div class="form-row">
+            <label for="name">Name</label>
+            <input id="name" name="name" required placeholder="Your full name" />
+          </div>
+
+          <div class="form-row">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" required placeholder="you@example.com" />
+          </div>
+
+          <div class="form-row">
+            <label for="type">Project Type</label>
+            <select id="type" name="project_type">
+              <option>Video Editing — Reels / YouTube</option>
+              <option>Graphic Design — Branding / Thumbnails</option>
+              <option>Photo Editing — Retouch / Product</option>
+              <option>Other / Consultation</option>
+            </select>
+          </div>
+
+          <div class="form-row">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="6" placeholder="Brief about the project, deadline, deliverables..." required></textarea>
+          </div>
+
+          <div style="display:flex; gap:10px; align-items:cen
